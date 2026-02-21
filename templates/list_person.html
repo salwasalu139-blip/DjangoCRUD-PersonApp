@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css" integrity="sha512-YyQzS+XvbOeU4AhtY/s/0z9+pP1XyZqVw5FzQ/Z6r1Z+V0/N5W3Z8y0qWk4Jg5s4A9aP4Q+P4Q4Q4+Q=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+    <h1 class="text-center">PERSON_LIST</h1>
+    <table class="table table-bordered m-4 w-75 border-dark">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>place</th>
+            <th>Phone_no</th>
+            <th>Email</th>
+            <th>EDIT</th>
+            <th>DELETE</th>
+        </tr>
+    
+    {% for i in lists %}
+       <tr>
+
+        <td>{{i.name}}</td>
+        <td>{{i.age}}</td>
+        <td>{{i.place}}</td>
+        <td>{{i.phone_no}}</td>
+        <td>{{i.email}}</td>
+        <td><a href="" class="btn btn-primary p-2 m-2">EDIT</a></td>
+        <td><a href="{% url 'delete_person' i.id %}" class="btn btn-danger btn-sm">DELETE</a></td>
+      </tr>
+    {% endfor %}
+    </table>
+</body>
+</html>
