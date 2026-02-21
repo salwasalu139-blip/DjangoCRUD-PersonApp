@@ -29,7 +29,7 @@
         <td>{{i.place}}</td>
         <td>{{i.phone_no}}</td>
         <td>{{i.email}}</td>
-        <td><a href="" class="btn btn-primary p-2 m-2">EDIT</a></td>
+        <td><a href="{% url 'update_person' i.id %}" class="btn btn-primary p-2 m-2">EDIT</a></td>
         <td><a href="{% url 'delete_person' i.id %}" class="btn btn-danger btn-sm">DELETE</a></td>
       </tr>
     {% endfor %}

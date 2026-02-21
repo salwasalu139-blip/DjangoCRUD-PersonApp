@@ -6,7 +6,7 @@ from .forms import Personform
 # Create your views here.
 def home(request):
     name="salwa"
-    return render(request,'home.html',context={'n':name})
+    return render(request,'landingpage.html',context={'n':name})
 
 def index(request):
     return HttpResponse("welcome to avodha")
@@ -35,6 +35,16 @@ def create_person(request):
         form = Personform(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('view_person')
+            return redirect('view_persons')
     return render(request,'create_student.html',{'form':form})
 
+def update_person(request,id):
+    person_object=Person.objects.get(id=id)
+    form=Personform(instance=person_object)
+    if request.method == "POST":
+        form=Personform(request.POST,instance=person_object)
+        if form.is_valid():
+            form.save()
+            return redirect('view_persons')
+
+    return render(request,'update_person.html',{'form':form})
